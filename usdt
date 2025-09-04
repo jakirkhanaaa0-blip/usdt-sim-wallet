@@ -1,0 +1,85 @@
+<!-- save as wallet-sim.html and host or open locally -->
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SIMULATION Wallet — 20 USDT</title>
+  <style>
+    :root{--bg:#0b1220;--card:#0f1724;--muted:#98a0b0;--text:#e6eef8;--accent:#5eead4;--danger:#fb7185}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto; background:linear-gradient(180deg,#071024,#071322);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .wrap{width:100%;max-width:520px;background:linear-gradient(180deg,#091229,#0c1324);border:1px solid rgba(255,255,255,0.04);border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    h1{margin:0 0 8px;font-size:20px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .wallet{display:flex;align-items:center;justify-content:space-between;padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.02)}
+    .left{display:flex;gap:12px;align-items:center}
+    .coin{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#0f1724,#102033);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+    .meta{line-height:1}
+    .meta .label{font-size:12px;color:var(--muted)}
+    .meta .amount{font-size:20px;font-weight:700;margin-top:4px}
+    .actions{display:flex;flex-direction:column;gap:8px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-claim{background:linear-gradient(90deg,#0ea5a5,#06b6d4);color:#002;opacity:0.45;cursor:not-allowed}
+    .btn-info{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .watermark{position:fixed;left:16px;top:16px;padding:8px 10px;background:rgba(251,113,133,0.08);color:var(--danger);border-radius:10px;border:1px solid rgba(251,113,133,0.2);font-weight:700;font-size:12px}
+    .notice{margin-top:12px;font-size:13px;color:var(--muted);background:rgba(255,255,255,0.01);padding:10px;border-radius:8px;border:1px dashed rgba(255,255,255,0.02)}
+    .small{font-size:12px;color:var(--muted)}
+    footer{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
+    /* prevent text-selection trick (not secure, just UI) */
+    .no-select{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+  </style>
+</head>
+<body>
+  <div class="watermark no-select">SIMULATION — NOT REAL CRYPTO</div>
+
+  <div class="wrap" role="main" aria-labelledby="title">
+    <h1 id="title">USDT Wallet (Simulation)</h1>
+    <p class="lead">এই পেজটি কেবল প্রদর্শন ও ডেমো উদ্দেশ্যে — এখানে দেখানো ব্যালেন্স নেওয়া যাবে না।</p>
+
+    <div class="wallet" aria-live="polite">
+      <div class="left">
+        <div class="coin">USDT</div>
+        <div class="meta">
+          <div class="label">Available balance</div>
+          <div class="amount" id="amountText">20.00 USDT</div>
+          <div class="small" id="address">Address: 0xSIM…DEMO</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <!-- disabled claim so user cannot "take" it -->
+        <button class="btn btn-claim no-select" title="Simulation only" disabled id="claimBtn">Claim</button>
+        <button class="btn btn-info" id="explainBtn">Why can't I take it?</button>
+      </div>
+    </div>
+
+    <div class="notice" id="notice">
+      <strong>Important:</strong> এটি এক বাস্তব ট্রান্সঅ্যাকশন না। কেবল ইউআই সিমুলেশন—নিষ্কাশন/ট্রান্সফার সম্ভব নয়।
+    </div>
+
+    <footer>
+      Save this file and host it somewhere (GitHub Pages, Netlify, বা কোনো সিম্পল সার্ভার)।  
+      লিংক শেয়ার করলে যে কেউ পেজ খুলে দেখবে "20 USDT" কিন্তু Claim বাটন কাজ করবে না।
+    </footer>
+  </div>
+
+  <script>
+    // extra protection on UI level (only cosmetic)
+    document.getElementById('explainBtn').addEventListener('click', function(){
+      alert('এই ব্যালান্সটি কেবল প্রদর্শন। এই পেজে কোন বাস্তব ওয়ালেট এক্সেস বা ব্লকচেইন কল নেই, তাই নিতে পারবেন না।');
+    });
+
+    // optional: allow query param to change amount (but still non-withdrawable)
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const amt = params.get('amount');
+      if(amt && !isNaN(Number(amt))) {
+        document.getElementById('amountText').textContent = Number(amt).toFixed(2) + ' USDT';
+      }
+      const addr = params.get('addr');
+      if(addr) document.getElementById('address').textContent = 'Address: ' + addr;
+    })();
+  </script>
+</body>
+</html>
+
